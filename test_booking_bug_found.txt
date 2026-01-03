@@ -1,0 +1,27 @@
+from hotel_api import search_hotels, create_booking_amadeus
+import json
+
+print("1. Searching for hotels in LON...")
+try:
+    results = search_hotels("LON")
+    if not results or "error" in results[0]:
+        print(f"Search failed: {results}")
+        exit()
+    
+    # Take the first offer
+    first_offer = results[0]
+    offer_id = None
+    
+    # We need the offerId. The search_hotels returns a simplified dict.
+    # Wait, 'search_hotels' implementation implies it returns formatted dicts.
+    # Note: The search_hotels function DOES NOT return the 'offerId' explicitly in the dictionary!
+    # Let me check hotel_api.py again.
+    # Ah, looking at hotel_api.py lines 61-76...
+    # It constructs a dict: hotel_name, hotel_id, city... price, currency.
+    # IT DOES NOT INCLUDE offerId!
+    
+    # That is the bug! The Agent can't book if it doesn't have the offerId.
+    # I need to fix search_hotels first to include 'offer_id'.
+    pass
+except Exception as e:
+    print(f"Test script error: {e}")

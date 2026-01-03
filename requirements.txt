@@ -1,0 +1,9 @@
+streamlit
+fastapi
+uvicorn
+google-generativeai
+amadeus
+motor
+pymongo
+python-dotenv
+httpx
